@@ -1,6 +1,6 @@
 #refresh_tf_oasys_dev_t1
 module "dev_dms_oasys" {
-  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=25dfcb73b954ec82c6f0ac354b4dfbf8f03b0fd6" # dms-probation-dev-workaround branch
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
@@ -54,7 +54,7 @@ module "dev_dms_oasys" {
 }
 
 module "dev_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=25dfcb73b954ec82c6f0ac354b4dfbf8f03b0fd6" # dms-probation-dev-workaround branch
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
@@ -75,7 +75,7 @@ module "dev_dms_delius" {
     engine_version             = "3.5.4"
     kms_key_arn                = module.dms_dev_kms.key_arn
     multi_az                   = false
-    replication_instance_class = "dms.t3.medium"
+    replication_instance_class = "dms.r6i.2xlarge"
     inbound_cidr               = "192.0.2.0/32" # test unassigned
     apply_immediately          = true
   }
