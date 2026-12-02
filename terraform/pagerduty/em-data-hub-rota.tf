@@ -1,10 +1,10 @@
 locals {
   em_shift_schedule_start = "2026-10-05T09:00:00+01:00"
-  em_heo_shadow_until     = "2026-12-09T09:00:00+01:00"
+  em_heo_shadow_until     = "2026-12-09T09:00:00+00:00"
 
   # Set this when the career-break return date is confirmed.
   # A null value keeps the member out of the shift-based rota.
-  em_career_break_return_at = "2027-
+  em_career_break_return_at = "2027-06-09T09:00:00+01:00"
 
   users_em = [
     {
