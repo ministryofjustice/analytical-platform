@@ -253,6 +253,24 @@ jobs:
         run: |
           echo "TF_IN_AUTOMATION=true" >> ${GITHUB_ENV}
 
+      - name: Obtain Octo STS Token for Modules
+        id: octo_sts_modules
+        uses: octo-sts/action@f603d3be9d8dd9871a265776e625a27b00effe05 # v1.1.1
+        with:
+          scope: ministryofjustice/ap-terraform-iam-roles
+          identity: analytical-platform-terraform
+
+      - name: Configure Git for Private Modules
+        shell: bash
+        env:
+          TOKEN: ${{ steps.octo_sts_modules.outputs.token }}
+        run: |
+          {
+            echo "GIT_CONFIG_COUNT=1"
+            echo "GIT_CONFIG_KEY_0=url.https://x-access-token:${TOKEN}@github.com/ministryofjustice/ap-terraform-iam-roles.insteadOf"
+            echo "GIT_CONFIG_VALUE_0=https://github.com/ministryofjustice/ap-terraform-iam-roles"
+          } >> "${GITHUB_ENV}"
+
       - name: Initialise Terraform
         id: terraform_init
         shell: bash
