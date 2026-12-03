@@ -153,7 +153,7 @@ module "s3_bucket_splink_test" {
 
   # TEST DIVERGENCE:
   # Allow Terraform to remove test objects and versions during teardown.
-  force_destroy = true
+  # force_destroy = true
 
   versioning = {
     enabled = true
@@ -219,7 +219,30 @@ module "s3_bucket_splink_test" {
           }
         }
       },
+      {
+        Sid       = "DenyBucketDeletion"
+        Effect    = "Deny"
+        Principal = "*"
 
+        # s3:PutBucketPolicy is deliberately excluded: an unconditioned deny
+        # on it here would block every future policy update (including this
+        # one, applied via CI) with no way back short of AWS root-user
+        # intervention. This bucket was locked out by exactly that pattern.
+        Action = [
+          "s3:DeleteBucket",
+          "s3:PutBucketAcl",
+          "s3:PutEncryptionConfiguration",
+          "s3:PutBucketVersioning"
+        ]
+        Resource = [
+          module.s3_bucket_splink.s3_bucket_arn
+        ]
+        Condition = {
+          ArnNotEquals = {
+            "aws:PrincipalArn" = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GlobalGitHubActionAdmin"
+          }
+        }
+      },
       {
         Sid       = "DenyUnencryptedObjectUploads"
         Effect    = "Deny"
@@ -267,16 +290,16 @@ module "s3_bucket_splink_test" {
     target_prefix = "s3access/${local.splink_test_bucket_name}/"
   }
 
-  lifecycle_rule = [
-    {
-      id      = "delete-noncurrent-versions-asap"
-      enabled = true
-
-      noncurrent_version_expiration = {
-        days = 3
-      }
-    }
-  ]
+  # lifecycle_rule = [
+  #   {
+  #     id      = "delete-noncurrent-versions-asap"
+  #     enabled = true
+  #
+  #     noncurrent_version_expiration = {
+  #       days = 3
+  #     }
+  #   }
+  # ]
 
   tags = merge(
     local.test_tags,
