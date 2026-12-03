@@ -258,7 +258,34 @@ module "s3_bucket_splink_test" {
             "s3:x-amz-server-side-encryption-aws-kms-key-id" = aws_kms_key.s3_kms_key_test.arn
           }
         }
+      },
+      {
+        Sid       = "DenyReadsForUnauthorisedPrincipals"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:GetObject", "s3:GetObjectVersion"]
+        Resource  = "${module.s3_bucket_splink_test.s3_bucket_arn}/*"
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_test_bucket_key_user_arns } }
+      },
+      {
+        Sid       = "DenyListingForUnauthorisedPrincipals"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:ListBucket"]
+        Resource  = module.s3_bucket_splink_test.s3_bucket_arn
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_test_bucket_key_user_arns } }
+      },
+      {
+        Sid       = "DenyWritesForUnauthorisedPrincipals"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:PutObject"]
+        Resource  = "${module.s3_bucket_splink_test.s3_bucket_arn}/*"
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_test_bucket_key_user_arns } }
       }
+      # NOTE: unlike the production bucket, this test bucket intentionally does NOT
+      # include DenyObjectDeletion/DenyObjectVersion statements — force_destroy = true
+      # above requires Terraform to be able to delete objects/versions during teardown.
     ]
   })
 

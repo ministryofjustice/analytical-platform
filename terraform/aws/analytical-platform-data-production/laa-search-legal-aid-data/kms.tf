@@ -784,6 +784,31 @@ data "aws_iam_policy_document" "s3_kms_policy_test" {
 
     resources = ["*"]
   }
+
+  # S3 Test Bucket (splink_s3_test) - Read/Write
+  statement {
+    sid = "AllowSplinkS3TestBucketKeyUse"
+
+    principals {
+      type        = "AWS"
+      identifiers = local.splink_s3_test_bucket_key_user_arns
+    }
+
+    actions = [
+      "kms:Encrypt",
+      "kms:Decrypt",
+      "kms:GenerateDataKey*",
+      "kms:DescribeKey"
+    ]
+
+    resources = ["*"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = ["s3.${data.aws_region.current.region}.amazonaws.com"]
+    }
+  }
 }
 
 data "aws_iam_policy_document" "cloudwatch_sns_kms_policy_test" {

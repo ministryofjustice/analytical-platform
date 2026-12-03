@@ -21,17 +21,11 @@ locals {
   ]
 
 
-  # # ARNs used for production buckets
-  # splink_s3_source_read_bucket_key_user_arns = [
-  #   for role in local.kms_key_users.splink_s3_source_read_bucket.key_users :
-  #   "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${role}"
-  # ]
-  #
-  # # The following ARN is used for Test bucket
-  # splink_s3_test_key_user_arns = [
-  #   for role in local.kms_key_users.splink_s3_test_bucket.key_users :
-  #   "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${role}"
-  # ]
+  # The following ARN is used for the Test bucket (splink_s3_test)
+  splink_s3_test_bucket_key_user_arns = [
+    for role in local.kms_key_users.splink_s3_test_bucket.key_users :
+    "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${role}"
+  ]
 
   # The below ARNs are used for Production Buckets
   # The following variables belongs to laa-splink-source-file-input

@@ -49,30 +49,32 @@ module "s3_bucket_search_output_test" {
         Effect    = "Deny"
         Principal = "*"
         Action = [
-          "s3:DeleteBucket"
-        ]
-        Resource = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}"
-      },
-      {
-        Sid       = "DenyBucketConfigChangesForUnauthorisedPrincipals"
-        Effect    = "Deny"
-        Principal = "*"
-        Action = [
+          "s3:DeleteBucket",
           "s3:PutBucketAcl",
           "s3:PutEncryptionConfiguration",
           "s3:PutBucketVersioning"
         ]
-        Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = [local.github_actions_admin_role_arn] } }
+        Resource = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}"
+        Condition = { ArnNotEquals = {
+          "aws:PrincipalArn" = local.github_actions_admin_role_arn
+        } }
       }
       ], [
       {
         Sid       = "DenyWritesForUnauthorisedPrincipals"
         Effect    = "Deny"
         Principal = "*"
-        Action    = ["s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Action    = ["s3:PutObject"]
         Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}/*"
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_output_write_test_bucket_key_user_arns } }
+      },
+      {
+        # Explicit Deny on DeleteObject and DeleteObjectVersion for ALL
+        Sid       = "DenyObjectDeletion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}/*"
       },
       {
         Sid       = "DenyReadsForUnauthorisedPrincipals"

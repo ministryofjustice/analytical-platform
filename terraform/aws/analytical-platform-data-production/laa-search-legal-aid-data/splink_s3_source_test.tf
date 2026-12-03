@@ -49,30 +49,35 @@ module "s3_bucket_source_test" {
         Effect    = "Deny"
         Principal = "*"
         Action = [
-          "s3:DeleteBucket"
-        ]
-        Resource = "arn:aws:s3:::${local.splink_source_bucket_test_name}"
-      },
-      {
-        Sid       = "DenyBucketConfigChangesForUnauthorisedPrincipals"
-        Effect    = "Deny"
-        Principal = "*"
-        Action = [
+          "s3:DeleteBucket",
           "s3:PutBucketAcl",
           "s3:PutEncryptionConfiguration",
           "s3:PutBucketVersioning"
         ]
-        Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = [local.github_actions_admin_role_arn] } }
+        Resource = "arn:aws:s3:::${local.splink_source_bucket_test_name}"
+        Condition = { ArnNotEquals = {
+          "aws:PrincipalArn" = local.github_actions_admin_role_arn
+        } }
       }
       ], [
       {
         Sid       = "DenyWritesForUnauthorisedPrincipals"
         Effect    = "Deny"
         Principal = "*"
-        Action    = ["s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Action    = ["s3:PutObject"]
         Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}/*"
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_source_write_test_bucket_key_user_arns } }
+      },
+      {
+        # NOTE: prod carves out a delete exception for the dedicated
+        # "s3-ops" role, but no verified test-environment equivalent of that
+        # role exists in kms_key_users.json — delete is denied unconditionally
+        # here until a test "s3-ops" role is confirmed.
+        Sid       = "DenyObjectDeletion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}/*"
       },
       {
         Sid       = "DenyReadsForUnauthorisedPrincipals"
