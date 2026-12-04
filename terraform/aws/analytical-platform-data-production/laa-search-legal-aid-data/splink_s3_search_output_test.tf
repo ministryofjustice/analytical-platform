@@ -7,7 +7,7 @@ module "s3_bucket_search_output_test" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
-  object_lock_enabled     = false
+  # object_lock_enabled     = false
   attach_policy           = true
   policy = jsonencode({
     Version = "2012-10-17"
@@ -49,28 +49,30 @@ module "s3_bucket_search_output_test" {
         Effect    = "Deny"
         Principal = "*"
         Action = [
-          "s3:DeleteBucket"
-        ]
-        Resource = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}"
-      },
-      {
-        Sid       = "DenyBucketConfigChangesForUnauthorisedPrincipals"
-        Effect    = "Deny"
-        Principal = "*"
-        Action = [
+          "s3:DeleteBucket",
           "s3:PutBucketAcl",
           "s3:PutEncryptionConfiguration",
           "s3:PutBucketVersioning"
         ]
-        Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = [local.github_actions_admin_role_arn] } }
-      }
+        Resource = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}"
+        Condition = { ArnNotEquals = {
+          "aws:PrincipalArn" = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/github_actions_admin_role_arn"
+        } }
+      },
+      {
+        # Explicit Deny on DeleteObjectVersion
+        Sid       = "DenyObjectDeletion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}/*"
+      },
       ], [
       {
         Sid       = "DenyWritesForUnauthorisedPrincipals"
         Effect    = "Deny"
         Principal = "*"
-        Action    = ["s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Action    = ["s3:PutObject"]
         Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_test_name}/*"
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_output_write_test_bucket_key_user_arns } }
       },
@@ -113,12 +115,12 @@ module "s3_bucket_search_output_test" {
     target_bucket = local.logging_bucket_name
     target_prefix = "s3access/${local.splink_search_output_bucket_test_name}/"
   }
-  lifecycle_rule = [{
-    id                                     = "expire-noncurrent-versions"
-    enabled                                = true
-    noncurrent_version_expiration          = { days = 5110 }
-    abort_incomplete_multipart_upload_days = 7
-  }]
+  # lifecycle_rule = [{
+  #   id                                     = "expire-noncurrent-versions"
+  #   enabled                                = true
+  #   noncurrent_version_expiration          = { days = 5110 }
+  #   abort_incomplete_multipart_upload_days = 7
+  # }]
   tags = merge(local.tags, { Name = local.splink_search_output_bucket_test_name })
 }
 
