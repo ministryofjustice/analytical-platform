@@ -3,26 +3,28 @@ terraform {
     acl          = "private"
     bucket       = "global-tf-state-aqsvzyd5u9"
     encrypt      = true
-    key          = "aws/analytical-platform-data-engineering-production/data-engineering-pipelines/terraform.tfstate"
+    key          = "aws/analytical-platform-data-engineering-production/dms-shared/terraform.tfstate"
     region       = "eu-west-2"
     use_lockfile = true
   }
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "6.67.0"
+      version = "~> 6.0"
     }
   }
-  required_version = "~> 1.10"
+  required_version = "~> 1.5"
 }
 
+# tflint-ignore: terraform_unused_declarations
 provider "aws" {
-  alias  = "session"
-  region = "eu-west-2"
+  alias = "session"
 }
 
+# Comment out to run terraform plan locally
 provider "aws" {
-  region = "eu-west-2"
+  region = "eu-west-1"
   assume_role {
     role_arn = "arn:aws:iam::${var.account_ids["analytical-platform-data-engineering-production"]}:role/GlobalGitHubActionAdmin"
   }
@@ -31,6 +33,8 @@ provider "aws" {
   }
 }
 
+# N.B. this provider isn't being used currently
+# tflint-ignore: terraform_unused_declarations
 provider "aws" {
   alias  = "analytical-platform-management-production"
   region = "eu-west-2"

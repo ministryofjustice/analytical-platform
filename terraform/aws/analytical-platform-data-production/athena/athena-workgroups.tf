@@ -79,6 +79,10 @@ locals {
       name      = "dbt-caseman",
       component = "dbt-caseman"
     },
+    "dbt-cft" = {
+      name      = "dbt-cft",
+      component = "dbt-cft"
+    },
     "dbt-opg" = {
       name      = "dbt-opg",
       component = "dbt-opg"
