@@ -1,6 +1,7 @@
 locals {
   em_shift_schedule_start = "2026-10-05T09:00:00+01:00"
-  em_heo_shadow_until     = "2026-10-12T09:00:00+01:00"
+  em_new_seo_shadow_from  = "2026-12-09T09:00:00+00:00"
+  em_new_seo_shadow_until = "2026-12-23T09:00:00+00:00"
 
   # Set this when the career-break return date is confirmed.
   # A null value keeps the member out of the shift-based rota.
@@ -154,9 +155,9 @@ locals {
     },
     {
       key   = "member_06"
-      name  = "George Kelly"
-      email = "george.kelly@justice.gov.uk"
-      grade = "heo"
+      name  = "Joel Paull"
+      email = "Joel.Paull@justice.gov.uk"
+      grade = "seo"
       role  = "responder"
 
       rota = {
@@ -164,7 +165,7 @@ locals {
 
         primary = {
           enabled     = true
-          from        = local.em_heo_shadow_until
+          from        = local.em_new_seo_shadow_until
           until       = null
           cadence     = "standard"
           cadence_day = null
@@ -172,8 +173,8 @@ locals {
 
         shadow = {
           enabled = true
-          from    = local.em_shift_schedule_start
-          until   = local.em_heo_shadow_until
+          from    = local.em_new_seo_shadow_from
+          until   = local.em_new_seo_shadow_until
 
           days = [
             "monday",
@@ -210,7 +211,7 @@ locals {
     "lucy.astleyjones@justice.gov.uk",
     "matthew.rixson@justice.gov.uk",
     "gwion.aprhobat@justice.gov.uk",
-    "george.kelly@justice.gov.uk",
+    "Joel.Paull@justice.gov.uk",
   ]
 
   # ---------------------------------------------------------------------------
@@ -388,10 +389,10 @@ import {
 }
 import {
   to = module.users_em[
-    "george.kelly@justice.gov.uk"
+    "Joel.Paull@justice.gov.uk"
   ].pagerduty_user.this
 
-  id = "PO9DYMA"
+  id = "PYPRPTZ"
 }
 
 import {
