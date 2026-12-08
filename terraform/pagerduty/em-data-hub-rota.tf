@@ -153,34 +153,39 @@ locals {
         ]
       }
     },
-{
-  key   = "member_06"
-  name  = "Joel Paull"
-  email = "Joel.Paull@justice.gov.uk"
-  grade = "seo"
-  role  = "responder"
+    {
+      key   = "member_06"
+      name  = "Joel Paull"
+      email = "Joel.Paull@justice.gov.uk"
+      grade = "seo"
+      role  = "responder"
 
-  rota = {
-    working_pattern = "full_time"
+      rota = {
+        working_pattern = "full_time"
 
-    primary = {
-      enabled     = true
-      from        = local.em_new_seo_shadow_until
-      until       = null
-      cadence     = "standard"
-      cadence_day = null
-    }
+        primary = {
+          enabled     = true
+          from        = local.em_new_seo_shadow_until
+          until       = null
+          cadence     = "standard"
+          cadence_day = null
+        }
 
-    shadow = {
-      enabled = true
-      from    = local.em_new_seo_shadow_from
-      until   = local.em_new_seo_shadow_until
-      days    = []
-    }
+        shadow = {
+          enabled = true
+          from    = local.em_new_seo_shadow_from
+          until   = local.em_new_seo_shadow_until
 
-    absences = []
-  }
-},
+          days = [
+            "monday",
+            "wednesday",
+            "friday",
+          ]
+        }
+
+        absences = []
+      }
+    },
   ]
   # ---------------------------------------------------------------------------
   # Legacy schedule order
@@ -206,6 +211,7 @@ locals {
     "lucy.astleyjones@justice.gov.uk",
     "matthew.rixson@justice.gov.uk",
     "gwion.aprhobat@justice.gov.uk",
+    "Joel.Paull@justice.gov.uk",
   ]
 
   # ---------------------------------------------------------------------------
@@ -383,10 +389,10 @@ import {
 }
 import {
   to = module.users_em[
-    "joel.paull@justice.gov.uk"
+    "george.kelly@justice.gov.uk"
   ].pagerduty_user.this
 
-  id = "PYPRPTZ"
+  id = "PO9DYMA"
 }
 
 import {
