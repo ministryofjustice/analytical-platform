@@ -13,7 +13,7 @@ terraform {
       version = "6.52.0"
     }
   }
-  required_version = "~> 1.10"
+  required_version = "1.17.3"
 }
 
 provider "aws" {
