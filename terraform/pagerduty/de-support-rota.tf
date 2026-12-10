@@ -7,9 +7,10 @@ locals {
         {
           name                         = "DE Daily Support Rota HEO_SEO"
           start                        = "2023-03-27T09:00:00Z"
-          rotation_virtual_start       = "2026-08-25T00:00:00+01:00"
+          rotation_virtual_start       = "2026-12-11T00:00:00+01:00"
           rotation_turn_length_seconds = 86400
           users = [
+            module.users_de_seo["daniel.johnstone@justice.gov.uk"].id,
             module.users_de_seo["siva.bathina@digital.justice.gov.uk"].id,
             module.users_de_seo["andrew.cook@digital.justice.gov.uk"].id,
             module.users_de_seo["anthony.cody@digital.justice.gov.uk"].id,
@@ -17,7 +18,7 @@ locals {
             module.users_de_seo["khristiania.raihan@justice.gov.uk"].id,
             module.users_de_seo["damilola.oyebade@justice.gov.uk"].id,
             module.users_de_seo["anthony.fitzroy@justice.gov.uk"].id,
-            module.users_de_seo["daniel.johnstone@justice.gov.uk"].id,
+            
           ]
           restrictions = [
             {
@@ -61,9 +62,10 @@ locals {
         {
           name                         = "DE Daily Support Rota G7"
           start                        = "2023-03-27T09:00:00Z"
-          rotation_virtual_start       = "2026-08-25T00:00:00+01:00"
+          rotation_virtual_start       = "2026-12-11T00:00:00+01:00"
           rotation_turn_length_seconds = 86400
           users = [
+            module.users_de_g7["antony.scott@justice.gov.uk"].id,
             module.users_de_g7["guy.wheeler@justice.gov.uk"].id,
             module.users_de_g7["tapan.perkins@justice.gov.uk"].id,
             module.users_de_g7["philip.sinfield@justice.gov.uk"].id,
@@ -72,7 +74,6 @@ locals {
             module.users_de_g7["stuart.james1@justice.gov.uk"].id,
             module.users_de_g7["matt.heery@justice.gov.uk"].id,
             module.users_de_g7["lalitha.nagarur3@justice.gov.uk"].id,
-            module.users_de_g7["antony.scott@justice.gov.uk"].id,
           ]
           restrictions = [
             {
