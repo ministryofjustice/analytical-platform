@@ -18,7 +18,7 @@ locals {
             module.users_de_seo["khristiania.raihan@justice.gov.uk"].id,
             module.users_de_seo["damilola.oyebade@justice.gov.uk"].id,
             module.users_de_seo["anthony.fitzroy@justice.gov.uk"].id,
-            ]
+          ]
           restrictions = [
             {
               type              = "weekly_restriction"
@@ -73,7 +73,7 @@ locals {
             module.users_de_g7["stuart.james1@justice.gov.uk"].id,
             module.users_de_g7["matt.heery@justice.gov.uk"].id,
             module.users_de_g7["lalitha.nagarur3@justice.gov.uk"].id,
-            ]
+          ]
           restrictions = [
             {
               type              = "weekly_restriction"
