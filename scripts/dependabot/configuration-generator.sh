@@ -46,6 +46,8 @@ updates:
     commit-message:
       prefix: ":dependabot: terraform"
       include: "scope"
+    ignore:
+      - dependency-name: "hashicorp/*"
     directories:
 EOL
 
