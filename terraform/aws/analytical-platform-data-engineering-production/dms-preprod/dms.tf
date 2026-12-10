@@ -50,15 +50,16 @@ module "preprod_dms_oasys" {
 }
 
 module "preprod_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-dms-module?ref=bea6fa8a0f431b616895423e515f5929c022b013"
+  source      = "github.com/ministryofjustice/terraform-dms-module?ref=28856cbf3c1e0368cdd3f664acca84531a0ce3e5"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
-  db                      = "delius-preprod"
-  slack_webhook_secret_id = aws_secretsmanager_secret.preprod_slack_webhook.id
-  output_key_prefix       = "hmpps/delius"
-  output_key_suffix       = "-tf"
-  output_bucket           = "mojap-raw-hist-preprod"
+  db                         = "delius-preprod"
+  slack_webhook_secret_id    = aws_secretsmanager_secret.preprod_slack_webhook.id
+  output_key_prefix          = "hmpps/delius"
+  output_key_suffix          = "-tf"
+  output_bucket              = "mojap-raw-hist-preprod"
+  validation_sqs_kms_key_arn = module.dms_preprod_kms.key_arn
 
   dms_replication_instance = {
     replication_instance_id    = "delius-preprod"
@@ -80,7 +81,7 @@ module "preprod_dms_delius" {
     sid                     = "prendas2"
 
     extra_connection_attributes = "addSupplementalLogging=N;additionalArchivedLogDestId=3;allowSelectNestedTables=True;archivedLogDestId=1;asm_server=delius-db-3.pre-prod.delius.probation.hmpps.dsd.io/+ASM;asm_user=delius_analytics_platform;parallelASMReadThreads=8;readAheadBlocks=200000;useBfile=Y;useLogminerReader=N;"
-    cdc_start_time              = "2025-06-24T12:00:00Z"
+    cdc_start_time              = "2026-11-12T15:12:00Z"
   }
   replication_task_id = {
     full_load = "delius-preprod-full-load"

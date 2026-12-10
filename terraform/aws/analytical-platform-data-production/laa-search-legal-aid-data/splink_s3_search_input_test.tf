@@ -73,7 +73,9 @@ module "s3_bucket_search_input_test" {
         Effect    = "Deny"
         Principal = "*"
         Action    = ["s3:GetObject", "s3:GetObjectVersion"]
-        Resource  = "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/*"
+        NotResource = [
+          "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/input/*"
+        ]
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_input_read_test_bucket_key_user_arns } }
       },
       {
@@ -81,7 +83,9 @@ module "s3_bucket_search_input_test" {
         Effect    = "Deny"
         Principal = "*"
         Action    = ["s3:ListBucket"]
-        Resource  = "arn:aws:s3:::${local.splink_search_input_bucket_test_name}"
+        NotResource = [
+          "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/input/*"
+        ]
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = concat(local.splink_s3_search_input_read_test_bucket_key_user_arns, [local.github_actions_admin_role_arn]) } }
       },
       {
@@ -92,6 +96,22 @@ module "s3_bucket_search_input_test" {
         Action    = ["s3:PutObject"]
         Resource  = "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/*"
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_input_write_test_bucket_key_user_arns } }
+      },
+      {
+        # Airflow search role may only write to accepted/, rejected/, validation/
+        # (read/delete remain allowed bucket-wide, incl. input/, via the statements above/below)
+        Sid       = "DenyAirflowWriteOutsideAllowedFolders"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:PutObject"]
+        NotResource = [
+          "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/accepted/*",
+          "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/rejected/*",
+          "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/validation/*"
+        ]
+        Condition = { ArnEquals = {
+          "aws:PrincipalArn" = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/airflow-test-laa-search-index-search"
+        } }
       },
       {
         # Delete Object and version for ALL except search role
@@ -112,8 +132,6 @@ module "s3_bucket_search_input_test" {
         Action    = ["s3:DeleteObjectVersion"]
         Resource  = "arn:aws:s3:::${local.splink_search_input_bucket_test_name}/*"
       }
-
-
     ])
   })
 

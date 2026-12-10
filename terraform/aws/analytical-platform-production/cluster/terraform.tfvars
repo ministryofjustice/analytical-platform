@@ -42,7 +42,6 @@ vpc_public_subnets   = ["10.69.48.0/20", "10.69.64.0/20", "10.69.80.0/20"]
 vpc_database_subnets = ["10.69.96.0/28", "10.69.96.16/28", "10.69.96.32/28"]
 moj_cidrs = [
   "128.77.75.64/26",  # Prisma Corporate
-  "35.176.93.186/32", # GlobalProtect (Alpha)
   "20.58.27.30/32",   # GitHub Runner (octo-production)
   # Sites
   "213.121.161.112/28", # 102PF

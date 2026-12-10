@@ -14,12 +14,12 @@ resource "aws_secretsmanager_secret" "github_token" {
   #checkov:skip=CKV2_AWS_57:Automatic rotation is not required for this secret
   #checkov:skip=CKV_AWS_149:CMK encryption is not required for this secret
   name        = "github-token"
-  description = "Token for use in Analytical Platform/MOJ Analytical Services"
+  description = "Token for use in https://github.com/ministryofjustice/data-platform-github-access"
   kms_key_id  = "alias/aws/secretsmanager"
   tags = {
-    credential-expiration = "2027-01-06"
-    expiry-date           = "2027-01-06"
-    source-location       = "moj-data-platform-robot account data-platform-github-access PAT"
+    credential-expiration = "2027-03-03"
+    expiry-date           = "2027-03-03"
+    source-location       = "moj-data-platform-robot account data-platform-github-access FG-PAT"
   }
 }
 
@@ -32,8 +32,8 @@ resource "aws_secretsmanager_secret" "analytical_platform_dependabot_auto_approv
   description = "Fine grained PAT used to auto-approve eligible Dependabot pull requests in the Terraform workflow"
   kms_key_id  = "alias/aws/secretsmanager"
   tags = {
-    expiry-date     = "2027-01-07"
-    source-location = "moj-data-platform-robot account analytical-platform-auto-approve PAT"
+    expiry-date     = "2027-06-09"
+    source-location = "moj-data-platform-robot account analytical-platform-auto-approve FG-PAT"
     rotation-policy = "none"
   }
 }
