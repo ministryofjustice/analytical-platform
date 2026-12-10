@@ -268,11 +268,6 @@ moved {
 }
 
 import {
-  to = module.users_de_g7["andrew.craik@justice.gov.uk"].pagerduty_user.this
-  id = "PKS67GQ"
-}
-
-import {
   to = module.users_de_g7["guy.wheeler@justice.gov.uk"].pagerduty_user.this
   id = "PXJRQIA"
 }
@@ -305,11 +300,6 @@ import {
 import {
   to = module.users_de_g7["stuart.james1@justice.gov.uk"].pagerduty_user.this
   id = "PPIALTZ"
-}
-
-import {
-  to = module.users_de_g7["supratik.chowdhury@justice.gov.uk"].pagerduty_user.this
-  id = "PT8OBYX"
 }
 
 import {
