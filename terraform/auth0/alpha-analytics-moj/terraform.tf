@@ -10,11 +10,11 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "6.67.0"
+      version = "6.75.0"
     }
     auth0 = {
       source  = "auth0/auth0"
-      version = "1.60.0"
+      version = "1.64.0"
     }
   }
   required_version = "~> 1.5"
