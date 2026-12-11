@@ -54,7 +54,7 @@ module "dev_dms_oasys" {
 }
 
 module "dev_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-dms-module?ref=temp-branch-update"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=temp-update-dev"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
