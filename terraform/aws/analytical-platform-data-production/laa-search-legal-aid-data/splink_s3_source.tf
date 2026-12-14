@@ -29,6 +29,25 @@ module "s3_bucket_source" {
         Condition = { NumericLessThan = { "aws:TLSVersion" = "1.2" } }
       },
       {
+        Sid       = "DenyBucketDeletion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action = [
+          "s3:DeleteBucket",
+          "s3:PutBucketAcl",
+          "s3:PutEncryptionConfiguration",
+          "s3:PutBucketVersioning"
+        ]
+        Resource = [
+          module.s3_bucket_splink.s3_bucket_arn
+        ]
+        Condition = {
+          ArnNotEquals = {
+            "aws:PrincipalArn" = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GlobalGitHubActionAdmin"
+          }
+        }
+      },
+      {
         Sid       = "DenyUnencryptedObjectUploads"
         Effect    = "Deny"
         Principal = "*"
