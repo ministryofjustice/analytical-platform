@@ -43,7 +43,10 @@ module "s3_bucket_source" {
         ]
         Condition = {
           ArnNotEquals = {
-            "aws:PrincipalArn" = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GlobalGitHubActionAdmin"
+            "aws:PrincipalArn" = [
+              "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GlobalGitHubActionAdmin",
+              "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/airflow-production-laa-search-index-s3-ops"
+            ]
           }
         }
       },
