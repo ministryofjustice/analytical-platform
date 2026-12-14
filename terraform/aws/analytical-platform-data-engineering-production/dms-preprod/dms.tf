@@ -50,7 +50,7 @@ module "preprod_dms_oasys" {
 }
 
 module "preprod_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-dms-module?ref=28856cbf3c1e0368cdd3f664acca84531a0ce3e5"
+  source      = "github.com/ministryofjustice/terraform-dms-module?ref=temp-branch-update"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
