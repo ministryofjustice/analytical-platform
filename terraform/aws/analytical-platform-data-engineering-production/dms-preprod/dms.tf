@@ -1,5 +1,5 @@
 module "preprod_dms_oasys" {
-  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=45c8621c57bec8186e5c0c4c79a0b9900723bb0c"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
@@ -52,7 +52,7 @@ module "preprod_dms_oasys" {
 }
 
 module "preprod_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=45c8621c57bec8186e5c0c4c79a0b9900723bb0c"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
