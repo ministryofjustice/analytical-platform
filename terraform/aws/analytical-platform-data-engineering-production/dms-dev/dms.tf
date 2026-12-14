@@ -1,6 +1,5 @@
-#refresh_tf_oasys_dev_t1
 module "dev_dms_oasys" {
-  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=6b02d23236c07e772cbf48ce9d7dce58a9b87458"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
@@ -54,7 +53,7 @@ module "dev_dms_oasys" {
 }
 
 module "dev_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=temp-update-dev"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=6b02d23236c07e772cbf48ce9d7dce58a9b87458"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
