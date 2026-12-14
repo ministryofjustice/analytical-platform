@@ -1,13 +1,15 @@
 module "prod_dms_oasys" {
-  source      = "github.com/ministryofjustice/terraform-dms-module?ref=bea6fa8a0f431b616895423e515f5929c022b013"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
-  db                      = "oasys-prod"
-  slack_webhook_secret_id = aws_secretsmanager_secret.slack_webhook.id
-  output_key_prefix       = "hmpps/oasys"
-  output_key_suffix       = "-tf"
-  output_bucket           = "mojap-raw-hist"
+  db                         = "oasys-prod"
+  slack_webhook_secret_id    = aws_secretsmanager_secret.slack_webhook.id
+  output_key_prefix          = "hmpps/oasys"
+  output_key_suffix          = "-tf"
+  output_bucket              = "mojap-raw-hist"
+  validation_sqs_kms_key_arn = module.dms_prod_kms.key_arn
+  manage_dms_service_roles   = false
 
   dms_replication_instance = {
     replication_instance_id    = "oasys-prod"
@@ -50,7 +52,7 @@ module "prod_dms_oasys" {
 }
 
 module "prod_dms_delius" {
-  source      = "github.com/ministryofjustice/terraform-dms-module?ref=28856cbf3c1e0368cdd3f664acca84531a0ce3e5"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
@@ -60,6 +62,7 @@ module "prod_dms_delius" {
   output_key_suffix          = "-tf"
   output_bucket              = "mojap-raw-hist"
   validation_sqs_kms_key_arn = module.dms_prod_kms.key_arn
+  manage_dms_service_roles   = false
 
   dms_replication_instance = {
     replication_instance_id    = "delius-prod"
@@ -103,7 +106,7 @@ module "prod_dms_delius" {
 }
 
 module "prod_dms_delius_reload" {
-  source      = "github.com/ministryofjustice/terraform-dms-module?ref=28856cbf3c1e0368cdd3f664acca84531a0ce3e5"
+  source      = "github.com/ministryofjustice/terraform-aws-moj-data-factory-modules//modules/database-migration-service?ref=f643dd1bcd4db3ccccce16708ca7ff6da1d9e8be"
   vpc_id      = module.vpc.vpc_id
   environment = var.tags.environment-name
 
@@ -113,6 +116,7 @@ module "prod_dms_delius_reload" {
   output_key_suffix          = "-reload-250726"
   output_bucket              = "mojap-raw-hist"
   validation_sqs_kms_key_arn = module.dms_prod_kms.key_arn
+  manage_dms_service_roles   = false
 
   dms_replication_instance = {
     replication_instance_id    = "delius-prod-reload"
