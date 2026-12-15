@@ -25,3 +25,4 @@ provider "aws" {
     tags = var.tags
   }
 }
+# i46179 benign diagnostic no-op comment (automated authorized canary; no functional change)
