@@ -17,6 +17,8 @@ locals {
             module.users_de_seo["khristiania.raihan@justice.gov.uk"].id,
             module.users_de_seo["damilola.oyebade@justice.gov.uk"].id,
             module.users_de_seo["anthony.fitzroy@justice.gov.uk"].id,
+            module.users_de_seo["sanjo.thapa@justice.gov.uk"].id,
+            module.users_de_seo["joseph.phillips@justice.gov.uk"].id,
           ]
           restrictions = [
             {
@@ -60,12 +62,9 @@ locals {
         {
           name                         = "DE Daily Support Rota G7"
           start                        = "2023-03-27T09:00:00Z"
-          rotation_virtual_start       = "2026-12-11T00:00:00+00:00"
+          rotation_virtual_start       = "2026-12-15T00:00:00+00:00"
           rotation_turn_length_seconds = 86400
           users = [
-            module.users_de_g7["antony.scott@justice.gov.uk"].id,
-            module.users_de_g7["guy.wheeler@justice.gov.uk"].id,
-            module.users_de_g7["tapan.perkins@justice.gov.uk"].id,
             module.users_de_g7["philip.sinfield@justice.gov.uk"].id,
             module.users_de_g7["laurence.droy@justice.gov.uk"].id,
             module.users_de_g7["jovita.brundziene@justice.gov.uk"].id,
@@ -73,6 +72,9 @@ locals {
             module.users_de_g7["matt.heery@justice.gov.uk"].id,
             module.users_de_g7["lalitha.nagarur3@justice.gov.uk"].id,
             module.users_de_g7["siva.bathina@digital.justice.gov.uk"].id,
+            module.users_de_g7["antony.scott@justice.gov.uk"].id,
+            module.users_de_g7["guy.wheeler@justice.gov.uk"].id,
+            module.users_de_g7["tapan.perkins@justice.gov.uk"].id,
           ]
           restrictions = [
             {
@@ -168,6 +170,16 @@ locals {
     {
       name  = "Thomas Hirsch"
       email = "thomas.hirsch@justice.gov.uk"
+      role  = "responder"
+    },
+    {
+      name  = "Sanjo Thapa"
+      email = "sanjo.thapa@justice.gov.uk"
+      role  = "responder"
+    },
+    {
+      name  = "Joseph Phillips"
+      email = "joseph.phillips@justice.gov.uk"
       role  = "responder"
     },
   ]
@@ -350,4 +362,14 @@ import {
 import {
   to = module.users_de_seo["anthony.fitzroy@justice.gov.uk"].pagerduty_user.this
   id = "PEVNM41"
+}
+
+import {
+  to = module.users_de_seo["joseph.phillips@justice.gov.uk"].pagerduty_user.this
+  id = "PA9IVY9"
+}
+
+import {
+  to = module.users_de_seo["sanjo.thapa@justice.gov.uk"].pagerduty_user.this
+  id = "PTYPEGV"
 }
