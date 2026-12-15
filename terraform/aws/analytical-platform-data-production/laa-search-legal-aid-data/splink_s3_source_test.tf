@@ -44,33 +44,12 @@ module "s3_bucket_source_test" {
         Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}/*"
         Condition = { StringNotEquals = { "s3:x-amz-server-side-encryption-aws-kms-key-id" = aws_kms_key.s3_kms_key_test.arn } }
       },
-      {
-        Sid       = "DenyBucketDeletion"
-        Effect    = "Deny"
-        Principal = "*"
-        Action = [
-          "s3:DeleteBucket"
-        ]
-        Resource = "arn:aws:s3:::${local.splink_source_bucket_test_name}"
-      },
-      {
-        Sid       = "DenyBucketConfigChangesForUnauthorisedPrincipals"
-        Effect    = "Deny"
-        Principal = "*"
-        Action = [
-          "s3:PutBucketAcl",
-          "s3:PutEncryptionConfiguration",
-          "s3:PutBucketVersioning"
-        ]
-        Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = [local.github_actions_admin_role_arn] } }
-      }
       ], [
       {
         Sid       = "DenyWritesForUnauthorisedPrincipals"
         Effect    = "Deny"
         Principal = "*"
-        Action    = ["s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"]
+        Action    = ["s3:PutObject"]
         Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}/*"
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_source_write_test_bucket_key_user_arns } }
       },
@@ -88,7 +67,26 @@ module "s3_bucket_source_test" {
         Principal = "*"
         Action    = ["s3:ListBucket"]
         Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = concat(local.splink_s3_source_read_test_bucket_key_user_arns, [local.github_actions_admin_role_arn]) } }
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_source_read_test_bucket_key_user_arns } }
+      },
+      {
+        # Explicit Deny on DeleteObject
+        Sid       = "DenyObjectDeletion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:DeleteObject"]
+        Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}/*"
+        Condition = { ArnNotEquals = {
+          "aws:PrincipalArn" = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/airflow-test-laa-search-index-source"
+        } }
+      },
+      {
+        # Explicit Deny on DeleteObjectVersion for ALL
+        Sid       = "DenyObjectVersion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = ["s3:DeleteObjectVersion"]
+        Resource  = "arn:aws:s3:::${local.splink_source_bucket_test_name}/*"
       }
     ])
   })
