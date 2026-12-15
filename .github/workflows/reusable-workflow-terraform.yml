@@ -6,7 +6,7 @@ on: # yamllint disable-line rule:truthy
         required: true
         type: string
       terraform-version:
-        default: latest
+        default: "1.17.3"
         required: false
         type: string
 
@@ -279,7 +279,6 @@ jobs:
           terraform init \
             -backend-config="assume_role={role_arn=\"arn:aws:iam::042130406152:role/GlobalGitHubActionAdmin\"}" \
             -reconfigure \
-            -upgrade \
             -no-color
 
       - name: Validate Terraform
