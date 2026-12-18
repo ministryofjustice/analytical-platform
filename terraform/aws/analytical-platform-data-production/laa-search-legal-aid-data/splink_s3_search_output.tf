@@ -91,7 +91,7 @@ module "s3_bucket_search_output" {
         Principal = "*"
         Action    = ["s3:ListBucket"]
         Resource  = "arn:aws:s3:::${local.splink_search_output_bucket_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_output_read_bucket_key_user_arns } }
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = concat(local.splink_s3_search_output_read_bucket_key_user_arns, [local.github_actions_admin_role_arn]) } }
       }
     ])
   })
