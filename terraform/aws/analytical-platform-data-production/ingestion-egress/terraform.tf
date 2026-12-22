@@ -10,15 +10,12 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "6.67.0"
+      version = "6.75.0"
     }
   }
   required_version = "~> 1.5"
 }
 
-provider "aws" {
-  alias = "session"
-}
 
 provider "aws" {
   region = "eu-west-2"
@@ -41,13 +38,3 @@ provider "aws" {
   }
 }
 
-provider "aws" {
-  alias  = "analytical-platform-management-production"
-  region = "eu-west-2"
-  assume_role {
-    role_arn = can(regex("AdministratorAccess", data.aws_iam_session_context.session.issuer_arn)) ? null : "arn:aws:iam::${var.account_ids["analytical-platform-management-production"]}:role/GlobalGitHubActionAdmin"
-  }
-  default_tags {
-    tags = var.tags
-  }
-}
