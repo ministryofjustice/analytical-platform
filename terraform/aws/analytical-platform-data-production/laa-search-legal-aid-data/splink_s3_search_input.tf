@@ -79,9 +79,7 @@ module "s3_bucket_search_input" {
         Effect    = "Deny"
         Principal = "*"
         Action    = ["s3:GetObject", "s3:GetObjectVersion"]
-        NotResource = [
-          "arn:aws:s3:::${local.splink_search_input_bucket_name}/input/*"
-        ]
+        Resource  = "arn:aws:s3:::${local.splink_search_input_bucket_name}/*"
         Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_input_read_bucket_key_user_arns } }
       },
       {
@@ -89,10 +87,8 @@ module "s3_bucket_search_input" {
         Effect    = "Deny"
         Principal = "*"
         Action    = ["s3:ListBucket"]
-        NotResource = [
-          "arn:aws:s3:::${local.splink_search_input_bucket_name}/input/*"
-        ]
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_search_input_read_bucket_key_user_arns } }
+        Resource  = "arn:aws:s3:::${local.splink_search_input_bucket_name}"
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = concat(local.splink_s3_search_input_read_bucket_key_user_arns, [local.github_actions_admin_role_arn]) } }
       },
       {
         # PutObject is restricted to a placeholder until the LAA user role is created —
@@ -106,7 +102,8 @@ module "s3_bucket_search_input" {
       },
       {
         # airflow-production-laa-search-index-search may only write to accepted/, rejected/, validation/
-        # (read/delete remain allowed bucket-wide, incl. input/, via the statements above/below)
+        # (delete remains allowed bucket-wide, incl. input/, via the statement below; read access,
+        # incl. input/, is restricted to authorized readers via DenyGetObjectandVersion above)
         Sid       = "DenyAirflowWriteOutsideAllowedFolders"
         Effect    = "Deny"
         Principal = "*"

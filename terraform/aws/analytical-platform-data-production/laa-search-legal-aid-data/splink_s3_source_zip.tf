@@ -75,7 +75,7 @@ module "s3_bucket_source_zip" {
         Principal = "*"
         Action    = ["s3:ListBucket"]
         Resource  = "arn:aws:s3:::${local.splink_source_zip_bucket_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_s3_source_zip_read_bucket_key_user_arns } }
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = concat(local.splink_s3_source_zip_read_bucket_key_user_arns, [local.github_actions_admin_role_arn]) } }
       },
       {
         # PutObject is restricted to a placeholder until the LAA user role is created —

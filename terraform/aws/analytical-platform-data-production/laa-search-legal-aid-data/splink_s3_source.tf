@@ -29,6 +29,28 @@ module "s3_bucket_source" {
         Condition = { NumericLessThan = { "aws:TLSVersion" = "1.2" } }
       },
       {
+        Sid       = "DenyBucketDeletion"
+        Effect    = "Deny"
+        Principal = "*"
+        Action = [
+          "s3:DeleteBucket",
+          "s3:PutBucketAcl",
+          "s3:PutEncryptionConfiguration",
+          "s3:PutBucketVersioning"
+        ]
+        Resource = [
+          module.s3_bucket_source.s3_bucket_arn
+        ]
+        Condition = {
+          ArnNotEquals = {
+            "aws:PrincipalArn" = [
+              "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/GlobalGitHubActionAdmin",
+              "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/airflow-production-laa-search-index-s3-ops"
+            ]
+          }
+        }
+      },
+      {
         Sid       = "DenyUnencryptedObjectUploads"
         Effect    = "Deny"
         Principal = "*"
@@ -58,7 +80,7 @@ module "s3_bucket_source" {
         Principal = "*"
         Action    = ["s3:ListBucket"]
         Resource  = "arn:aws:s3:::${local.splink_source_bucket_name}"
-        Condition = { ArnNotEquals = { "aws:PrincipalArn" = local.splink_source_s3_read_bucket_key_user_arns } }
+        Condition = { ArnNotEquals = { "aws:PrincipalArn" = concat(local.splink_source_s3_read_bucket_key_user_arns, [local.github_actions_admin_role_arn]) } }
       },
       {
         Sid       = "DenyWritesForUnauthorisedPrincipals"
